@@ -1,0 +1,25 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #000000;
+  --color-coal: #121214;
+  --color-steel: #8b9098;
+  --color-silver: #c9cdd3;
+  --color-flame: #ff5a00;
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+html { background: var(--color-ink); color-scheme: dark; }
+body { @apply font-sans text-silver antialiased; overflow-x: clip; }
+::selection { background: var(--color-flame); color: #000; }
+:focus-visible { outline: 2px solid var(--color-flame); outline-offset: 3px; }
+
+/* brushed-metal grain over the whole store */
+.grain {
+  opacity: 0.09;
+  mix-blend-mode: screen;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(115deg, transparent 0 3px, rgba(255, 255, 255, 0.12) 3px 4px);
+}
